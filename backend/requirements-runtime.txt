@@ -1,0 +1,10 @@
+# Everything the running API uses: core, knowledge base and retrieval, agents, and the
+# libraries for scoring live telemetry with the trained simulator models.
+# Training-only packages (torch models, SHAP, MLflow) stay in requirements-ml.txt.
+-r requirements-rag.txt
+-r requirements-agents.txt
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+joblib>=1.4

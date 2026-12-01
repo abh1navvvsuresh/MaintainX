@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-status-healthy: var(--status-healthy);
+  --color-status-warning: var(--status-warning);
+  --color-status-critical: var(--status-critical);
+  --color-status-info: var(--status-info);
+  --color-status-neutral: var(--status-neutral);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* MaintainX design tokens. The product ships dark-first; a light theme is not
+   defined yet, so :root and .dark share one set of values. */
+:root,
+.dark {
+  color-scheme: dark;
+  --background: #0d1016;
+  --foreground: #e8ebf1;
+  --card: #141922;
+  --card-foreground: #e8ebf1;
+  --popover: #171c27;
+  --popover-foreground: #e8ebf1;
+  --primary: #22b8d9;
+  --primary-foreground: #04222b;
+  --secondary: #1c2230;
+  --secondary-foreground: #e8ebf1;
+  --muted: #1a202c;
+  --muted-foreground: #8d96a8;
+  --accent: #1c2433;
+  --accent-foreground: #e8ebf1;
+  --destructive: #f06363;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #22b8d9;
+  --radius: 0.5rem;
+  --sidebar: #0a0d12;
+  --sidebar-foreground: #c9cfdb;
+  --sidebar-primary: #22b8d9;
+  --sidebar-primary-foreground: #04222b;
+  --sidebar-accent: #161c28;
+  --sidebar-accent-foreground: #e8ebf1;
+  --sidebar-border: rgb(255 255 255 / 0.06);
+  --sidebar-ring: #22b8d9;
+
+  /* Status: reserved for machine/alert state, never reused as chart series. */
+  --status-healthy: #2fb67c;
+  --status-warning: #e0a019;
+  --status-critical: #f06363;
+  --status-info: #5b8df5;
+  --status-neutral: #7b8496;
+
+  /* Chart series, validated for colour-vision separation on --card
+     (dataviz validator, dark mode): cyan, amber, violet, magenta. */
+  --chart-1: #1898b3;
+  --chart-2: #c98500;
+  --chart-3: #9085e9;
+  --chart-4: #d55181;
+  --chart-5: #5b8df5;
+  --chart-grid: rgb(255 255 255 / 0.06);
+  --chart-axis: #6f788a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  body {
+    font-feature-settings: "cv11", "ss01";
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@utility surface-panel {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%), var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}

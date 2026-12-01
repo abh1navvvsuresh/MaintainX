@@ -1,0 +1,7 @@
+# Multi-agent investigation workflow and copilot. LangGraph is imported when the API
+# starts; anthropic is only used when LLM_PROVIDER=anthropic (the default "demo"
+# provider is templated and makes no external calls).
+-r requirements.txt
+langgraph>=1.2,<2
+langgraph-checkpoint-sqlite>=3.1
+anthropic>=2.12

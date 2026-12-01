@@ -1,0 +1,22 @@
+.env
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+.next/
+mlruns/
+data/raw/
+data/
+artifacts/
+mlartifacts/
+mlflow.db
+knowledge/
+qdrant_data/
+
+# local editor and assistant settings
+.claude/

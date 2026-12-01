@@ -1,0 +1,13 @@
+# Knowledge base and retrieval. Needed by the API for semantic search and reranking;
+# without them search still works in keyword-only (BM25) mode, which needs rank-bm25 only.
+-r requirements.txt
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+langchain-huggingface>=0.1
+langchain-qdrant>=0.2
+qdrant-client>=1.12
+sentence-transformers>=3.0
+rank-bm25>=0.2
+pdfplumber>=0.11
+python-docx>=1.1
+reportlab>=4.2

@@ -1,0 +1,13 @@
+# Training and batch-scoring dependencies (python -m app.ml.pipeline). The API itself
+# does not import these: it only reads what the pipeline writes to the database.
+# CPU PyTorch is enough for these models:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.3
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+shap>=0.46
+mlflow>=2.16
+joblib>=1.4
